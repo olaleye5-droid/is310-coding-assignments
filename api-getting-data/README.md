@@ -1,91 +1,111 @@
 # GETting Culture Across APIs: Pokémon
 
-## Research Question
-
-How do a community-maintained Pokémon wiki and a structured Pokémon API organize and represent information about the same Pokémon?
-
 ## Project Overview
 
-This project explores two different APIs that provide information about Pokémon: the Bulbapedia MediaWiki Action API and PokéAPI. Although both APIs provide information about the Pokémon universe, they organize and present information differently.
+For this project, I used two different APIs to collect information about Pokémon. I chose Pikachu as my example so I could compare how both APIs share information about the same subject.
 
-The goal is to compare how community-created knowledge and structured database information represent the same cultural subject.
+The two APIs I used were the Pokémon Wiki (Fandom) API and PokéAPI.
 
-## API 1: Bulbapedia MediaWiki Action API
+## Research Question
 
-**Website:** https://bulbapedia.bulbagarden.net/
+How do two different APIs organize and share information about Pokémon?
 
-**API endpoint:** https://pokemon.fandom.com/api.php
+## API 1: Pokémon Wiki (Fandom)
 
-Bulbapedia is a community-maintained Pokémon encyclopedia. Its MediaWiki Action API allows users to search wiki pages and retrieve information about articles.
+**Website:** https://pokemon.fandom.com/
 
-The project uses the `action=query` and `list=search` parameters to search for Pikachu.
+**API:** https://pokemon.fandom.com/api.php
 
-The returned information includes:
-- Article titles
-- Page IDs
-- Word counts
-- Page sizes
-- Revision timestamps
+The first API searches the Pokémon Wiki for information about Pikachu.
 
-The API returned 10 search results for Pikachu.
+I used it to find 10 related wiki pages. Some of the results included:
+
+- Pikachu
+- Pikachu-family Pokémon
+- Ash's Pikachu
+- Pokémon Pikachu
+
+This API helps people find information written and organized by the Pokémon fan community.
 
 ## API 2: PokéAPI
 
 **Website:** https://pokeapi.co/
 
-**Endpoint:** https://pokeapi.co/api/v2/pokemon/pikachu
+**API:** https://pokeapi.co/api/v2/pokemon/pikachu
 
-PokéAPI provides structured Pokémon information through a REST API. Unlike a community wiki, it returns standardized data in JSON format.
+The second API provides information about individual Pokémon.
 
-The project collected:
-- Pokémon name
-- Height
-- Weight
-- Types
-- Abilities
-- Base stats
+I used it to collect information about Pikachu, including its name, height, weight, type, abilities, and stats.
 
-For Pikachu, the API returned the Electric type and the abilities Static and Lightning Rod.
+Here are some of the results:
+
+| Information | Result |
+|---|---|
+| Name | Pikachu |
+| Height | 4 |
+| Weight | 60 |
+| Type | Electric |
+| Abilities | Static and Lightning Rod |
 
 ## Connecting the Two APIs
 
-The project connects the two APIs by searching for Pikachu in Bulbapedia and retrieving Pikachu's structured record from PokéAPI.
+I used both APIs to find information about Pikachu.
 
-The Python program compares the Bulbapedia article title with the PokéAPI Pokémon name. It found an exact match between the wiki title "Pikachu" and the API name "pikachu".
+The Pokémon Wiki API found a page titled "Pikachu," while PokéAPI returned information about Pikachu.
 
-The program stores the results from both APIs and the matching information in `pokemon_api_data.json`.
+My Python program compared the names and found a match.
 
-## Comparing the APIs
+I saved the information from both APIs into a file called `pokemon_api_data.json`.
 
-The two APIs provide different approaches to organizing cultural information.
+## Comparing the Two APIs
 
-Bulbapedia is designed around community-maintained articles. Its search results provide article titles, page IDs, word counts, and timestamps. This structure reflects an encyclopedia where information is organized into pages that people can read, edit, and expand.
+Both APIs provide information about Pokémon, but they do it differently.
 
-PokéAPI is designed around structured data. It provides standardized fields such as height, weight, types, abilities, and statistics. This makes the information easier for software applications to process and compare.
+**Pokémon Wiki (Fandom):**
+- Provides information through wiki pages.
+- Includes information created and updated by fans.
+- Helps people explore Pokémon-related topics.
 
-The difference demonstrates how the purpose and intended users of an API influence the way information is organized. Bulbapedia supports browsing and contributing to community knowledge, while PokéAPI supports retrieving consistent data for applications and analysis.
+**PokéAPI:**
+- Provides organized information about Pokémon.
+- Includes details like types, abilities, and stats.
+- Makes it easier for programmers to use Pokémon information in their projects.
 
-## Files
+The main difference is that the Pokémon Wiki focuses on information written by the community, while PokéAPI focuses on organized data.
 
-- `getting_culture.py`: Python program that accesses both APIs, connects their results, and handles errors.
-- `pokemon_api_data.json`: Combined data retrieved from both APIs.
+## Files Included
 
-## Tools and Libraries
+- `getting_culture.py` – Python code that connects to both APIs.
+- `pokemon_api_data.json` – Information collected from both APIs.
+- `README.md` – Explains the project.
+
+## Tools Used
 
 - Python
 - Requests
 - JSON
-- Bulbapedia MediaWiki Action API
-- PokéAPI
+
+I used Python to connect to both APIs, collect the information, and save the results.
 
 ## Limitations
 
-This project focuses on one Pokémon, Pikachu. The comparison is therefore a small demonstration rather than a complete analysis of either API.
+There were a few limitations to this project:
 
-The Bulbapedia API search results provide article metadata rather than the full article text. PokéAPI provides structured game-related data, but it does not provide the same type of community-written descriptions.
-
-The matching process uses an exact title comparison. Differences in spelling, punctuation, or naming conventions could prevent other records from matching even when they refer to the same subject.
+1. I only researched one Pokémon, Pikachu.
+2. The Pokémon Wiki API returned page information instead of the full article.
+3. The two APIs provide different types of information.
+4. The program matches the APIs using Pokémon names, so it may not work for every page.
 
 ## Ethical Considerations
 
-The project makes a limited number of API requests for educational purposes. It does not attempt to bypass access restrictions or collect unnecessary personal information. The results retain the source information for both APIs.
+I used publicly available information for this assignment. I also included a user-agent when making requests to the Pokémon Wiki API.
+
+I did not try to access private information or bypass any restrictions.
+
+## Conclusion
+
+This project helped me understand how two APIs can provide different types of information about the same subject.
+
+The Pokémon Wiki shares information created by the fan community, while PokéAPI provides organized Pokémon data.
+
+Using both APIs helped me see how the purpose of an API affects the way information is collected and shared.
